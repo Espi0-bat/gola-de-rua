@@ -29,17 +29,25 @@ function Logo() {
   </a>;
 }
 function Card({ p, v = 0 }) {
-  return <a className="card" href={`#produto/${p.id}/${v}`}>
-    <div className="cardphoto"><img loading="lazy" src={foto(p,v)} alt={p.nome + " em " + p.cores[v].nome.toLowerCase()} /></div>
-    <div className="cardline"><h3>{p.nome}</h3><span aria-hidden="true">↗</span></div>
-    <small>{p.cores.map(c => c.nome).join(" · ")}</small>
-  </a>;
+  const [selecionada, selecionar] = useState(v);
+  const cor = p.cores[selecionada];
+  return <article className="card">
+    <a href={`#produto/${p.id}/${selecionada}`}>
+      <div className="cardphoto"><img loading="lazy" src={foto(p, selecionada)} alt={p.nome + " em " + cor.nome.toLowerCase()} /></div>
+      <h3>{p.nome}</h3>
+    </a>
+    <div className="card-cores" aria-label={"Cores de " + p.nome}>
+      {p.cores.map((c, i) => <button type="button" key={c.nome} title={c.nome} aria-label={c.nome} aria-pressed={i === selecionada} onClick={() => selecionar(i)}>
+        <img alt="" src={foto(p,i)} loading="lazy" />
+      </button>)}
+      <small>{cor.nome}</small>
+    </div>
+  </article>;
 }
 function Home() {
   return <>
     <section className="hero">
       <div className="hero-content">
-        <p className="eyebrow">Editorial de rua / Vol. 01</p>
         <h1><span>Polos em</span> <i>destaque</i></h1>
         <p className="descricao">Polos e lupas no estilo do funk.</p>
         <a className="primary" href="#catalogo">Ver coleção <b aria-hidden="true">↗</b></a>
@@ -73,7 +81,7 @@ function Catalogo() {
       <button className="textlink" onClick={() => {setCategoria("");setCor("");setTamanho("");}}>Limpar filtros</button>
     </div>
     <p className="count" role="status">{matches.length} {matches.length === 1 ? "modelo" : "modelos"}</p>
-    <div className="grid">{matches.map(({p,v}) => <Card key={p.id} p={p} v={v}/>)}</div>
+    <div className="grid">{matches.map(({p,v}) => <Card key={p.id + "-" + v} p={p} v={v}/>)}</div>
     {!matches.length && <p>Nenhuma peça com essa combinação.</p>}
   </section>;
 }
@@ -94,7 +102,7 @@ function Produto({p, initial, adicionar, itens}) {
         <input type="radio" name="cor" checked={i === variante} onChange={() => {setVariante(i); setAngulo(0); setTamanho(""); history.replaceState(null, "", `#produto/${p.id}/${i}`);}}/>{x.nome}</label>)}</fieldset>
       {grade(c).length > 0 && <fieldset><legend>Tamanho</legend>{grade(c).map(t => <label key={t.tamanho}>
         <input type="radio" name="tamanho" checked={tamanho === t.tamanho} onChange={() => setTamanho(t.tamanho)}/>{t.tamanho}</label>)}</fieldset>}
-      {vendavel ? <strong>{dinheiro(p.preco)}</strong> : <p className="pendente">Prévia interna. Preço, tamanhos e estoque aguardam confirmação do fornecedor.</p>}
+      {vendavel ? <strong>{dinheiro(p.preco)}</strong> : <p className="pendente">Prévia da coleção. Preço, tamanhos e estoque aguardam confirmação do fornecedor.</p>}
       <button className="primary" disabled={!oferta || (itens[oferta.id] || 0) >= oferta.limite} onClick={() => adicionar(oferta.id)}>
         {vendavel ? "Adicionar ao carrinho" : "Compra indisponível"} <Bag/></button>
     </div></div></section>;

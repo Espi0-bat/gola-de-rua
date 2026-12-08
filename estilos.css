@@ -142,25 +142,27 @@ nav a {
   text-transform: uppercase;
 }
 .hero {
-  display:grid; grid-template-columns:minmax(0, .82fr) minmax(0,1.3fr);
-  align-items:center; gap:2vw; overflow:hidden;
-  padding:clamp(22px,3vw,56px) var(--pad);
-  background:#212121 url('/grao.png'); color:#faf8ed;
+  position:relative; isolation:isolate; overflow:hidden;
+  display:flex; align-items:flex-end; min-height:clamp(350px,34vw,530px);
+  padding:clamp(32px,4vw,72px) var(--pad);
+  color:white; background:#171717;
 }
-.hero-content {position:relative;z-index:1;padding:12px 0}
-.hero .eyebrow {color:#e2e3df}
-.hero h1 {font-size:clamp(70px,7.4vw,130px);letter-spacing:-.04em;line-height:.91;margin:20px 0 22px}
-.hero h1 span,.hero h1 i {
-  display:table;background:#ede9dc url('/grao.png');color:#1b1b1c;padding:0 .13em .1em;
-  font-style:normal;transform:rotate(-2deg);
-}
-.hero h1 i {margin-left:.18em;transform:rotate(1deg)}
-.descricao {font-size:clamp(15px,1.3vw,20px);line-height:1.5}
-.hero .primary {margin-top:22px}
-.hero-lupas {display:inline-block;margin:12px 0 0 18px;text-decoration:underline;text-underline-offset:5px;font-weight:600;font-size:14px}
-.hero-photo {position:relative;background:#e8e4d6;padding:5px;transform:rotate(1.2deg);box-shadow:0 5px 12px #0007}
-.hero-photo::after {content:"";position:absolute;top:-8px;right:12%;width:68px;height:19px;background:#c5c0afd9;transform:rotate(-9deg)}
-.hero-photo img {width:100%;display:block;aspect-ratio:1.65;object-fit:cover;object-position:60% 0}
+.hero-photo {position:absolute;inset:0;z-index:-2}
+.hero-photo img {width:100%;height:100%;display:block;object-fit:cover;object-position:center 15%}
+.hero::before {content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0d0d0de3,#14141465 39%,transparent 70%)}
+.hero h1 {font-size:clamp(72px,7.2vw,125px);line-height:.88;letter-spacing:-.035em;margin:0 0 15px}
+.hero h1 i {display:block;font-style:normal;color:#fff}
+.descricao {font-size:clamp(14px,1.2vw,18px);line-height:1.5}
+.hero .primary {background:white;color:#171717;margin-top:20px}
+.hero .primary:hover {background:#e2e8ff}
+.hero-lupas {margin-left:20px;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.card h3 {font:600 clamp(15px,1.2vw,19px)/1.35 Inter,sans-serif;text-transform:none;letter-spacing:-.035em;margin:12px 0 5px}
+.card a:hover h3 {text-decoration:underline;text-underline-offset:3px}
+.card-cores {display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.card-cores button {width:28px;height:32px;padding:3px;border:0;background:transparent}
+.card-cores img {width:100%;height:100%;object-fit:cover;display:block;border-radius:3px}
+.card-cores button[aria-pressed=true] {box-shadow:inset 0 -2px currentColor}
+.card-cores small {margin-left:4px}
 h2 span,.page h1 span {color:var(--blue)}
 .primary {
   background: var(--blue);
@@ -434,13 +436,12 @@ dialog > .primary {
     gap: 5px;
   }
 
-  .hero {grid-template-columns:1fr;padding:18px var(--pad) 24px;gap:2px}
-  .hero-photo {grid-row:1}
-  .hero-photo img {aspect-ratio:1.7}
-  .hero-content {padding:16px 0 0}
-  .hero h1 {font-size:clamp(40px,9.4vw,68px);margin:14px 0}
-  .hero h1 span,.hero h1 i {display:inline-block;margin-left:0}
-  .hero .primary {margin-top:16px}
+  .hero {min-height:360px;padding:26px var(--pad)}
+  .hero-photo img {object-position:62% 0}
+  .hero::before {background:linear-gradient(0deg,#111e,transparent 80%)}
+  .hero h1 {font-size:clamp(48px,10vw,68px);margin-bottom:8px}
+  .hero h1 i {display:inline}
+  .hero .primary {margin-top:14px}
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 12px;
