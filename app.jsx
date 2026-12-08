@@ -46,18 +46,24 @@ function Card({ p, v = 0 }) {
 }
 function Home() {
   return <>
-    <section className="hero">
+    <div className="campanha"><section className="hero">
       <div className="hero-content">
         <h1><span>Polos em</span> <i>destaque</i></h1>
         <p className="descricao">Polos e lupas no estilo do funk.</p>
         <a className="primary" href="#catalogo">Ver coleção <b aria-hidden="true">↗</b></a>
-        <a className="hero-lupas" href="#lupas">Ver lupas ↗</a>
+
       </div>
       <div className="hero-photo">
         <img src="./editorial-polo-lupas.jpg" alt="Modelo de polo azul com duas faixas brancas e lupas espelhadas sob um viaduto ao entardecer" />
       </div>
     </section>
-    <section className="section"><div className="sectionhead"><h2>Primeira coleção</h2>
+      <a className="chamada-lupas" href="#lupas">
+        <img src="./editorial-lupas.jpg" alt="" />
+        <div><small>Em breve</small><strong>Lupas</strong></div>
+        <b aria-hidden="true">↗</b>
+      </a>
+    </div>
+    <section className="section colecao"><div className="sectionhead"><h2>Primeira coleção</h2>
       <a className="textlink" href="#catalogo">Ver catálogo ↗</a></div>
       <div className="grid">{catalogo.map(p => <Card key={p.id} p={p}/>)}</div>
     </section>
@@ -179,9 +185,9 @@ function App() {
       </header>
       <main ref={main} id="conteudo" tabIndex="-1">
         {pagina === "lupas" ? (
-          <section className="section page"><p className="eyebrow">Óculos</p>
+          <section className="section page pagina-lupas"><img src="./editorial-lupas.jpg" alt="Imagem editorial de lupas com lentes âmbar sobre uma caixa de som" /><div><p className="eyebrow">Em breve</p>
             <h1>Lupas</h1><p className="aguardo">Estamos preparando a seleção de lupas. A inspiração vem da Juliet da Oakley, com armação envolvente e lentes espelhadas.</p>
-            <a className="textlink" href="#catalogo">Explorar a coleção de roupas ↗</a>
+            <a className="textlink" href="#catalogo">Explorar a coleção de roupas ↗</a></div>
           </section>
         ) : pagina === "catalogo" ? (
           <Catalogo />
